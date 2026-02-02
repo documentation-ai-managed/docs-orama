@@ -1,0 +1,144 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features in Orama to stay informed about enhancements to your treasury management experience.
+---
+
+## Recent Updates
+
+<Callout kind="info">
+  Check this changelog regularly to stay updated on new releases that enhance your treasury management workflows. Upgrade promptly to benefit from the latest security patches and performance improvements.
+</Callout>
+
+<Update label="2024-10-15" description="v2.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- **Advanced Scenario Modeling**: Create and simulate multiple cash flow scenarios with what-if analysis directly in the dashboard. Model variables like revenue fluctuations, expense changes, and market conditions.
+- **AI-Powered Forecasting**: Integrate machine learning predictions for more accurate treasury projections based on historical data.
+
+## Breaking Changes
+
+- Updated API endpoints for scenario data. Migrate from `/v1/scenarios` to `/v2/scenarios`.
+- Removed deprecated `legacyForecast` parameter from forecast requests.
+
+## Improvements
+
+- Enhanced dashboard performance with 40% faster load times for large datasets.
+- Improved mobile responsiveness for on-the-go treasury monitoring.
+
+## Bug Fixes
+
+- Fixed reconciliation errors when importing bank statements with multi-currency transactions.
+- Resolved export issues for CSV reports exceeding 10,000 rows.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.5.0" tags={["feature", "improvement", "bugfix"]}>
+
+## New Features
+
+- **Bank Account Reconciliation**: Automate matching of bank transactions with your accounting records.
+- **Custom Alerts**: Set up notifications for low cash balances, overdue payments, or forecast deviations.
+
+## Improvements
+
+- Streamlined onboarding with guided setup wizards for new users.
+- Added bulk import support for transaction data from Excel and CSV files.
+
+## Bug Fixes
+
+- Corrected calculation errors in multi-currency cash flow reports.
+- Fixed sync issues with popular accounting integrations like QuickBooks.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.4.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- **Real-Time Cash Position**: Live updates of your company's cash across all connected bank accounts.
+- **Team Permissions**: Granular access controls for viewing and editing treasury data.
+
+## Improvements
+
+- Optimized report generation for faster PDF exports.
+
+## Bug Fixes
+
+- Patched security vulnerability in webhook endpoints.
+- Fixed UI glitches on forecast charts in Safari browsers.
+
+</Update>
+
+## Migration Guide
+
+For breaking changes in v2.0.0, follow these steps to update your integration seamlessly.
+
+<Expandable title="Upgrading from v1.x to v2.0.0" default-open="true">
+
+<Steps>
+  <Step title="Review Breaking Changes" icon="alert-triangle">
+
+    Examine the changelog above for deprecated endpoints and parameters.
+
+  </Step>
+  <Step title="Update API Calls" icon="code">
+
+    <CodeGroup tabs="JavaScript,Python">
+      ````javascript
+      // Old v1 endpoint
+      const oldResponse = await fetch('https://api.orama.ai/v1/scenarios');
+      ````
+
+      ````javascript
+      // New v2 endpoint
+      const newResponse = await fetch('https://api.orama.ai/v2/scenarios');
+      ````
+      ````
+
+      ````python
+      # Old v1 endpoint
+      import requests
+      response = requests.get('https://api.orama.ai/v1/scenarios')
+      ````
+
+      ````python
+      # New v2 endpoint
+      response = requests.get('https://api.orama.ai/v2/scenarios')
+      ````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Test in Staging" icon="play-circle">
+
+    Deploy changes to your staging environment and validate cash flow scenarios.
+
+  </Step>
+  <Step title="Deploy to Production" icon="rocket">
+
+    Monitor the first 24 hours post-deployment for any issues.
+
+  </Step>
+</Steps>
+
+  </Expandable>
+
+## Upcoming Roadmap
+
+Discover what's next for Orama with these planned enhancements.
+
+<Columns cols={3}>
+  <Card title="AI Integrations" icon="zap" href="/concepts/ai-forecasting">
+    Deeper AI-driven insights and third-party tool connections.
+  </Card>
+  <Card title="Advanced Reporting" icon="bar-chart-3" href="/guides/reporting">
+    Customizable dashboards and automated compliance reports.
+  </Card>
+  <Card title="Multi-Entity Support" icon="users" href="/configuration/multi-entity">
+    Manage treasury for groups of companies in one workspace.
+  </Card>
+</Columns>
+
+<Callout kind="tip" title="Feedback Welcome">
+  Have suggestions for future features? Share them via our [feedback form](https://app.orama.ai/feedback) or contact support.
+</Callout>

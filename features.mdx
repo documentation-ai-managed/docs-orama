@@ -1,0 +1,151 @@
+---
+title: Core Features of Orama
+description: Explore Orama's essential tools for bank reconciliation, cash flow visualization, and financial forecasting to streamline your treasury processes.
+---
+
+## Overview
+
+Orama provides powerful tools to manage your business treasury efficiently. You handle bank reconciliations automatically, visualize cash flows by category, generate financial forecasts, simulate scenarios, and customize reports. These features save time and reduce errors in your financial operations.
+
+<Callout kind="info">
+Orama integrates with major banks for seamless data import, ensuring your treasury stays up-to-date without manual entry.
+</Callout>
+
+## Key Features
+
+<Columns cols={3}>
+  <Card title="Automatic Reconciliation" icon="zap" href="#reconciliation">
+    Match cobros and pagos instantly with bank statements.
+  </Card>
+  <Card title="Cash Flow Dashboards" icon="bar-chart-3" href="#dashboards">
+    Build visual dashboards categorized by business needs.
+  </Card>
+  <Card title="Financial Predictions" icon="trending-up" href="#predictions">
+    Automate forecasts based on transaction history.
+  </Card>
+  <Card title="Scenario Simulation" icon="activity" href="#scenarios">
+    Test what-if scenarios for informed decisions.
+  </Card>
+  <Card title="Custom Reports" icon="file-text" href="#reports">
+    Tailor reports to your specific requirements.
+  </Card>
+</Columns>
+
+## Automatic Bank Reconciliation
+
+Orama automates matching incoming payments (`cobros`) and outgoing payments (`pagos`) against your bank statements. Upload CSV files or connect via API to start reconciliation.
+
+<Steps>
+  <Step title="Connect Bank" icon="link">
+    Add your bank account in the dashboard.
+  </Step>
+  <Step title="Import Statements" icon="upload">
+    Fetch or upload transaction data.
+  </Step>
+  <Step title="Review Matches" icon="check-circle">
+    Orama suggests 95%+ matches automatically.
+  </Step>
+</Steps>
+
+```mermaid
+sequenceDiagram
+    Bank->>Orama: Transaction Data
+    Orama->>You: Suggested Matches
+    You->>Orama: Confirm/Reject
+    Orama->>Ledger: Update Records
+```
+
+<Callout kind="tip">
+Enable auto-approval for low-risk transactions to speed up processing.
+</Callout>
+
+## Category-Based Cash Flow Dashboards
+
+Create dashboards that group transactions by categories like suppliers, salaries, or taxes.
+
+<Tabs>
+  <Tab title="Setup" icon="settings">
+    Define categories in the configuration panel.
+
+    <ParamField path="categories" param-type="array" required="true">
+      List of transaction categories, e.g., `["salaries", "suppliers"]`.
+    </ParamField>
+  </Tab>
+  <Tab title="Example Config" icon="code">
+````json
+{
+  "dashboard": {
+    "categories": {
+      "inflows": ["cobros_clientes", "investments"],
+      "outflows": ["salarios", "proveedores"]
+    }
+  }
+}
+````
+  </Tab>
+</Tabs>
+
+## Automated Financial Predictions
+
+Orama analyzes past transactions to predict future cash flows.
+
+<CodeGroup tabs="Configuration,API">
+```json
+{
+  "forecast": {
+    "period": "monthly",
+    "horizon": 12
+  }
+}
+```
+```javascript
+const forecast = await fetch('https://api.example.com/v1/forecast', {
+  headers: { Authorization: `Bearer ${YOUR_TOKEN}` }
+});
+```
+</CodeGroup>
+
+## Scenario Simulation
+
+Test business decisions like hiring or expansions.
+
+<Expandable title="Advanced Simulation Options" default-open="false">
+Use variables for sensitivity analysis:
+
+| Scenario | Revenue Change | Cost Change | Projected Cash |
+|----------|----------------|-------------|----------------|
+| Base     | 0%             | 0%          | €50,000        |
+| Growth   | +20%           | +10%        | €65,000        |
+| Downturn | -15%           | +5%         | €35,000        |
+</Expandable>
+
+## Custom Reports
+
+Generate tailored reports for stakeholders.
+
+<Steps>
+  <Step title="Select Metrics" icon="filter">
+    Choose KPIs like net cash position.
+  </Step>
+  <Step title="Apply Filters" icon="funnel">
+    Filter by date, category, or account.
+  </Step>
+  <Step title="Export" icon="download">
+    Download as PDF or CSV.
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="play" href="/quickstart">
+    Set up your first dashboard.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your Orama account.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+Explore these features in your free 15-day trial to see immediate impact on your treasury management.
+</Callout>
